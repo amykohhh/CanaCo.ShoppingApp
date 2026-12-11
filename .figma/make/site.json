@@ -1,0 +1,10 @@
+{
+  "description": "Shop Cana & Co.’s handcrafted Malaysian bakes, gift boxes, matcha and hojicha drinks, with easy ordering, checkout and order tracking.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

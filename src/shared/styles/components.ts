@@ -1,5 +1,12 @@
 import { StyleSheet } from "react-native";
-import { colors } from "./theme";
+import { colors, displayFontFamily } from "./theme";
+
+const displayHeading = {
+  color: colors.ink,
+  fontFamily: displayFontFamily,
+  fontSize: 30,
+  lineHeight: 36,
+};
 
 export const sharedStyles = StyleSheet.create({
   actionButton: {
@@ -11,14 +18,26 @@ export const sharedStyles = StyleSheet.create({
     borderRadius: 9,
     backgroundColor: colors.cana,
   },
-  actionText: { color: "#FFFFFF", fontSize: 14, fontWeight: "700", textAlign: "center" },
+  actionContent: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
+  actionText: {
+    color: "#FFFFFF",
+    fontSize: 14,
+    fontWeight: "700",
+    textAlign: "center",
+  },
   secondaryButton: { backgroundColor: colors.cloud },
   secondaryText: { color: colors.deep },
   disabledButton: { opacity: 0.45 },
   pressed: { opacity: 0.75 },
   pageTitle: { marginBottom: 4, gap: 4 },
-  eyebrow: { color: colors.deep, fontSize: 11, fontWeight: "700", letterSpacing: 1.4 },
-  heading: { color: colors.ink, fontFamily: "serif", fontSize: 34, lineHeight: 40 },
+  eyebrow: {
+    color: colors.deep,
+    fontSize: 11,
+    fontWeight: "700",
+    letterSpacing: 1.4,
+  },
+  heading: { ...displayHeading, fontWeight: "700" },
+  regularHeading: { ...displayHeading, fontWeight: "400" },
   bodyText: { color: colors.ink, fontSize: 14, lineHeight: 21 },
   panel: {
     gap: 8,
@@ -27,6 +46,12 @@ export const sharedStyles = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: 15,
     backgroundColor: colors.paper,
+  },
+  infoCallout: {
+    color: colors.deep,
+    backgroundColor: colors.cloud,
+    borderRadius: 9,
+    padding: 12,
   },
   subheading: { color: colors.ink, fontFamily: "serif", fontSize: 23, marginBottom: 4 },
   input: {
@@ -53,11 +78,27 @@ export const sharedStyles = StyleSheet.create({
     borderRadius: 13,
     backgroundColor: colors.paper,
   },
-  productImage: { width: "100%", aspectRatio: 1.12, backgroundColor: colors.cloud },
+  productImage: {
+    width: "100%",
+    height: 140,
+    resizeMode: "cover",
+    backgroundColor: colors.cloud,
+  },
   productCopy: { paddingHorizontal: 10, paddingVertical: 11 },
   categoryLabel: { color: colors.deep, fontSize: 12 },
-  productName: { marginTop: 3, color: colors.ink, fontFamily: "serif", fontSize: 17 },
-  productPrice: { marginTop: 8, color: colors.deep, fontSize: 14, fontWeight: "700" },
+  productName: {
+    marginTop: 3,
+    color: colors.ink,
+    fontFamily: displayFontFamily,
+    fontSize: 17,
+    fontWeight: "500",
+  },
+  productPrice: {
+    marginTop: 8,
+    color: colors.deep,
+    fontSize: 14,
+    fontWeight: "700",
+  },
   saveButton: {
     position: "absolute",
     top: 8,
@@ -69,8 +110,6 @@ export const sharedStyles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  saveIcon: { color: colors.deep, fontSize: 19 },
-  savedIcon: { color: "#A54242" },
   stepper: {
     minHeight: 42,
     flexDirection: "row",
@@ -81,9 +120,14 @@ export const sharedStyles = StyleSheet.create({
     backgroundColor: colors.paper,
   },
   stepButton: { width: 40, height: 40, alignItems: "center", justifyContent: "center" },
-  stepText: { color: colors.deep, fontSize: 21 },
-  quantityText: { minWidth: 22, color: colors.ink, fontSize: 15, textAlign: "center" },
+  quantityText: {
+    minWidth: 22,
+    color: colors.ink,
+    fontSize: 15,
+    textAlign: "center",
+  },
   backButton: { alignSelf: "flex-start", paddingVertical: 4, paddingRight: 10 },
+  backContent: { flexDirection: "row", alignItems: "center", gap: 4 },
   backText: { color: colors.deep, fontWeight: "600", fontSize: 15 },
   totals: { gap: 9, paddingVertical: 8 },
   totalRow: { flexDirection: "row", justifyContent: "space-between", gap: 12 },
@@ -94,6 +138,14 @@ export const sharedStyles = StyleSheet.create({
     borderColor: colors.border,
   },
   totalLabel: { color: colors.ink, fontSize: 15, fontWeight: "700" },
-  emptyIcon: { color: colors.cana, fontSize: 40, textAlign: "center" },
+  emptyIconCircle: {
+    width: 52,
+    height: 52,
+    alignSelf: "center",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 26,
+    backgroundColor: colors.cloud,
+  },
   centerText: { textAlign: "center" },
 });

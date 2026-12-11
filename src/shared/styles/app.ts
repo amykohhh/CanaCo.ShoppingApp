@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native";
-import { colors } from "./theme";
+import { colors, displayFontFamily } from "./theme";
 
 export const appStyles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: colors.paper },
@@ -12,8 +12,14 @@ export const appStyles = StyleSheet.create({
     backgroundColor: colors.paper,
   },
   brand: { flexDirection: "row", alignItems: "center", gap: 8 },
-  brandMark: { width: 28, height: 38, resizeMode: "contain" },
-  brandName: { color: colors.cana, fontSize: 26, fontFamily: "serif", letterSpacing: 2 },
+  brandMark: { width: 34, height: 48, resizeMode: "contain" },
+  brandName: {
+    color: colors.cana,
+    fontSize: 26,
+    fontFamily: displayFontFamily,
+    fontWeight: "700",
+    letterSpacing: 2,
+  },
   headerCart: {
     position: "absolute",
     right: 18,
@@ -25,7 +31,6 @@ export const appStyles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  headerCartIcon: { color: colors.deep, fontSize: 19 },
   cartBadge: {
     position: "absolute",
     top: -4,
@@ -56,8 +61,6 @@ export const appStyles = StyleSheet.create({
     borderColor: "#E7E1D8",
   },
   tab: { flex: 1, alignItems: "center", gap: 2 },
-  tabIcon: { color: colors.deep, fontSize: 19, lineHeight: 24 },
-  activeTabIcon: { color: colors.cana, fontWeight: "700" },
   tabLabel: { color: colors.deep, fontSize: 11 },
   activeTabLabel: { fontWeight: "700" },
 });

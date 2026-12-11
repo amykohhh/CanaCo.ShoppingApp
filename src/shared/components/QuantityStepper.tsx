@@ -1,5 +1,7 @@
+import { Ionicons } from "@expo/vector-icons";
 import { Pressable, Text, View } from "react-native";
 import { sharedStyles } from "../styles/components";
+import { colors } from "../styles/theme";
 
 export function QuantityStepper({
   quantity,
@@ -20,7 +22,7 @@ export function QuantityStepper({
         onPress={() => onChange(quantity - 1)}
         style={sharedStyles.stepButton}
       >
-        <Text style={sharedStyles.stepText}>−</Text>
+        <Ionicons name="remove" size={18} color={colors.deep} />
       </Pressable>
       <Text style={sharedStyles.quantityText}>{quantity}</Text>
       <Pressable
@@ -29,7 +31,7 @@ export function QuantityStepper({
         onPress={() => onChange(quantity + 1)}
         style={sharedStyles.stepButton}
       >
-        <Text style={sharedStyles.stepText}>+</Text>
+        <Ionicons name="add" size={18} color={colors.deep} />
       </Pressable>
     </View>
   );

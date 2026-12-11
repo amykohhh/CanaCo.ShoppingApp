@@ -47,6 +47,25 @@ pnpm ios
 pnpm android
 ```
 
+## Publish a mobile website with GitHub Pages
+
+The app can also run in a phone or desktop browser. To test it locally, run:
+
+```bash
+pnpm web
+```
+
+The GitHub Actions workflow builds and publishes the web app whenever changes
+are pushed to `main`. In the repository's **Settings → Pages**, set the source
+to **GitHub Actions**. After the first successful workflow, the site is
+available at:
+
+`https://amykohhh.github.io/CanaCo.ShoppingApp/`
+
+The repository must remain public to use GitHub Pages on GitHub Free. The
+website is a browser version of the app; checkout is still demo-only and no
+payments are collected.
+
 ## Supabase
 
 The Supabase client is in `src/lib/supabase.ts`. It reads the project URL and public anon key from `.env` and persists auth sessions using AsyncStorage. Set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` in that file.
@@ -66,5 +85,7 @@ The optional function under `supabase/functions/server` reads `SUPABASE_URL` and
 | `pnpm start` | Start Expo |
 | `pnpm ios` | Start Expo for iOS Simulator |
 | `pnpm android` | Start Expo for Android emulator |
+| `pnpm web` | Start the app in a web browser |
+| `pnpm build:web` | Export a production web build to `dist/` |
 | `pnpm typecheck` | Run TypeScript checks |
 | `pnpm format` | Format project files with oxfmt |

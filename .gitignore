@@ -1,10 +1,11 @@
 node_modules/
+.expo/
+ios/
+android/
 dist/
 build/
 .cache/
 .env*
-.vite/
-vite.config.*.timestamp-*
 *.tsbuildinfo
 *-debug.log*
 logs/

@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Cana & Co.",
+    "slug": "cana-co-shopping",
+    "scheme": "canaco",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": ["ios", "android"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.canaco.shopping"
+    },
+    "android": {
+      "package": "com.canaco.shopping"
+    }
+  }
+}

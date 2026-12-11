@@ -1,7 +1,10 @@
-import { Text } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { Text, View } from "react-native";
+import type { IconName } from "../../navigation/types";
 import { ActionButton } from "./ActionButton";
 import { Panel } from "./Panel";
 import { sharedStyles } from "../styles/components";
+import { colors } from "../styles/theme";
 
 export function EmptyState({
   icon,
@@ -9,17 +12,24 @@ export function EmptyState({
   message,
   onBrowse,
 }: {
-  icon: string;
+  icon: IconName;
   title: string;
   message: string;
   onBrowse: () => void;
 }) {
   return (
     <Panel>
-      <Text style={sharedStyles.emptyIcon}>{icon}</Text>
-      <Text style={sharedStyles.subheading}>{title}</Text>
+      <View style={sharedStyles.emptyIconCircle}>
+        <Ionicons name={icon} size={20} color={colors.cana} />
+      </View>
+      <Text style={[sharedStyles.regularHeading, sharedStyles.centerText]}>{title}</Text>
       <Text style={[sharedStyles.bodyText, sharedStyles.centerText]}>{message}</Text>
-      <ActionButton onPress={onBrowse} title="Browse the shop" />
+      <ActionButton
+        icon="arrow-forward"
+        onPress={onBrowse}
+        style={{ alignSelf: "center" }}
+        title="Browse the shop"
+      />
     </Panel>
   );
 }

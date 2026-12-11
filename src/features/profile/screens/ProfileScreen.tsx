@@ -21,7 +21,7 @@ export function ProfileScreen({
         title="Profile"
       />
       <Panel>
-        <Text style={sharedStyles.subheading}>Personal details</Text>
+        <Text style={[sharedStyles.regularHeading, { marginBottom: 4 }]}>Personal details</Text>
         <TextField
           label="Full name"
           onChangeText={(value) => setProfileField("name", value)}

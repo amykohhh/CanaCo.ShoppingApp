@@ -98,7 +98,7 @@ export function ScreenRouter({ store }: { store: ShoppingStore }) {
         />
       ) : (
         <EmptyState
-          icon="▤"
+          icon="receipt-outline"
           message="Place an order to see its confirmation."
           onBrowse={() => store.shop()}
           title="No recent order"

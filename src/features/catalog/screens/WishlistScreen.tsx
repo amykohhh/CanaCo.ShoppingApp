@@ -1,9 +1,8 @@
-import { View } from "react-native";
 import { EmptyState } from "../../../shared/components/EmptyState";
 import { PageTitle } from "../../../shared/components/PageTitle";
+import { heartIcons } from "../../../shared/icons";
 import { ProductGrid } from "../components/ProductGrid";
 import { products } from "../constants";
-import { wishlistStyles } from "../styles/wishlist";
 import type { WishlistScreenProps } from "../types/screens";
 
 export function WishlistScreen({ openProduct, saved, shop, toggleSave }: WishlistScreenProps) {
@@ -24,14 +23,12 @@ export function WishlistScreen({ openProduct, saved, shop, toggleSave }: Wishlis
           saved={saved}
         />
       ) : (
-        <View style={wishlistStyles.emptyState}>
-          <EmptyState
-            icon="♡"
-            message="Tap the heart on any treat to save it here."
-            onBrowse={() => shop()}
-            title="No favourites yet"
-          />
-        </View>
+        <EmptyState
+          icon={heartIcons.outline}
+          message="Tap the heart on any treat to save it here."
+          onBrowse={() => shop()}
+          title="No favourites yet"
+        />
       )}
     </>
   );

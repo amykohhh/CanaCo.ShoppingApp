@@ -41,7 +41,7 @@ export function OrdersScreen({ orders, shop, setTracking, tracking }: OrdersScre
               title={tracking === order.id ? "Hide tracking" : "Track order"}
             />
             {tracking === order.id ? (
-              <Text style={styles.trackingInfo}>
+              <Text style={[sharedStyles.infoCallout, styles.trackingInfo]}>
                 Order received. Next: {getNextOrderStage(order.method).toLowerCase()}. Tracking is
                 simulated.
               </Text>
@@ -50,7 +50,7 @@ export function OrdersScreen({ orders, shop, setTracking, tracking }: OrdersScre
         ))
       ) : (
         <EmptyState
-          icon="▤"
+          icon="receipt-outline"
           message="Orders you place during this session will appear here."
           onBrowse={() => shop()}
           title="No orders yet"

@@ -1,26 +1,43 @@
 import { StyleSheet } from "react-native";
-import { colors } from "../../../shared/styles/theme";
+import { colors, displayFontFamily } from "../../../shared/styles/theme";
+
+export const homeHeroBackground = "#F0E6D1";
 
 export const homeStyles = StyleSheet.create({
   hero: {
-    minHeight: 410,
+    minHeight: 420,
     justifyContent: "flex-start",
     overflow: "hidden",
     borderRadius: 18,
-    padding: 20,
-    backgroundColor: "#F1E8D5",
+    padding: 22,
+    backgroundColor: homeHeroBackground,
   },
-  heroImage: { ...StyleSheet.absoluteFill, top: "48%", width: "100%", height: "52%" },
-  heroTint: { ...StyleSheet.absoluteFill, backgroundColor: "#F1E8D5AA" },
+  heroImage: {
+    position: "absolute",
+    top: "50%",
+    right: 0,
+    width: "150%",
+    height: "68%",
+    resizeMode: "cover",
+  },
+  heroVerticalFade: { ...StyleSheet.absoluteFill, top: "50%" },
+  heroEyebrow: { flexDirection: "row", alignItems: "center", gap: 8 },
   heroTitle: {
-    marginTop: 16,
+    marginTop: 14,
     color: colors.ink,
-    fontFamily: "serif",
+    fontFamily: displayFontFamily,
     fontSize: 36,
     lineHeight: 39,
   },
   heroItalic: { color: colors.deep, fontStyle: "italic", fontWeight: "400" },
-  heroBody: { maxWidth: 310, marginTop: 12, marginBottom: 18, color: colors.ink, lineHeight: 21 },
+  heroBody: {
+    maxWidth: 310,
+    marginTop: 12,
+    marginBottom: 18,
+    color: colors.ink,
+    lineHeight: 21,
+  },
+  heroButton: { minHeight: 50, paddingHorizontal: 22, borderRadius: 11 },
   sectionHeading: {
     color: colors.ink,
     fontFamily: "serif",
@@ -33,19 +50,6 @@ export const homeStyles = StyleSheet.create({
     alignItems: "flex-end",
     marginTop: 4,
   },
-  linkText: { color: colors.deep, fontSize: 14, fontWeight: "600", paddingBottom: 5 },
-  categoryGrid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  categoryCard: {
-    width: "48%",
-    minHeight: 58,
-    justifyContent: "center",
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#DCE4E2",
-    borderRadius: 12,
-    padding: 8,
-    backgroundColor: colors.paper,
-  },
-  categoryCardActive: { backgroundColor: colors.cloud },
-  categoryCardText: { color: colors.deep, fontSize: 13, fontWeight: "600", textAlign: "center" },
+  linkButton: { flexDirection: "row", alignItems: "center", gap: 4 },
+  linkText: { color: colors.deep, fontSize: 14, fontWeight: "600" },
 });

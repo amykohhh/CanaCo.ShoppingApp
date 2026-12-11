@@ -8,3 +8,7 @@ export const paymentMethods: readonly PaymentMethod[] = ["Card", "FPX online ban
 export function calculateDelivery(method: FulfilmentMethod, subtotal: number): number {
   return method === "Delivery" && subtotal > 0 && subtotal < freeDeliveryMinimum ? deliveryFee : 0;
 }
+
+export function calculateOrderTotal(subtotal: number, delivery: number): number {
+  return subtotal + delivery;
+}

@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { Alert } from "react-native";
 import { products } from "../catalog/constants";
-import { calculateDelivery } from "../cart/constants";
-import type { FulfilmentMethod } from "../cart/types/cart";
+import { calculateDelivery, calculateOrderTotal } from "../cart/constants";
+import type { FulfilmentMethod, PaymentMethod } from "../cart/types/cart";
 import { firstOrderNumber, orderIdPrefix } from "../orders/constants";
-import type { PaymentMethod } from "../cart/types/cart";
 import { emptyProfile } from "../profile/constants";
 import type { Profile } from "../profile/types/profile";
 import type { Category, Product, ProductId } from "../catalog/types/catalog";
@@ -84,7 +83,7 @@ export function useShoppingState(): ShoppingStore {
         id: `${orderIdPrefix}-${firstOrderNumber + previous.length}`,
         date: new Date(),
         items,
-        total: subtotal + delivery,
+        total: calculateOrderTotal(subtotal, delivery),
         method,
         payment,
         address: method === "Delivery" ? profile.address : "",

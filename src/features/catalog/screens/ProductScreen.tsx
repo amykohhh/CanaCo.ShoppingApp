@@ -3,6 +3,7 @@ import { ActionButton } from "../../../shared/components/ActionButton";
 import { PageBack } from "../../../shared/components/PageBack";
 import { PageTitle } from "../../../shared/components/PageTitle";
 import { QuantityStepper } from "../../../shared/components/QuantityStepper";
+import { heartIcons } from "../../../shared/icons";
 import { sharedStyles } from "../../../shared/styles/components";
 import { formatCurrency } from "../../../shared/utils/formatCurrency";
 import { productImages } from "../images";
@@ -38,16 +39,21 @@ export function ProductScreen({
       <View style={styles.detailActions}>
         <QuantityStepper label={selected.name} min={1} onChange={setQuantity} quantity={quantity} />
         <ActionButton
+          icon={isSaved ? heartIcons.filled : heartIcons.outline}
+          iconPosition="start"
           onPress={() => toggleSave(selected.id)}
           secondary
-          title={isSaved ? "♥ Saved" : "♡ Save"}
+          title={isSaved ? "Saved" : "Save"}
         />
       </View>
       <ActionButton
+        icon="bag-outline"
+        iconPosition="start"
         onPress={() => {
           updateCart(selected.id, (cart[selected.id] ?? 0) + quantity);
           go("Cart");
         }}
+        style={styles.addToCartButton}
         title={`Add to cart · ${formatCurrency(selected.price * quantity)}`}
       />
     </>

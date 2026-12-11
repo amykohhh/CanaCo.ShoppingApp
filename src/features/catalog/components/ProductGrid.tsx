@@ -1,6 +1,9 @@
+import { Ionicons } from "@expo/vector-icons";
 import { Image, Pressable, Text, View } from "react-native";
+import { heartIcons } from "../../../shared/icons";
 import { formatCurrency } from "../../../shared/utils/formatCurrency";
 import { sharedStyles } from "../../../shared/styles/components";
+import { colors } from "../../../shared/styles/theme";
 import { productImages } from "../images";
 import type { Product, ProductId } from "../types/catalog";
 
@@ -40,9 +43,11 @@ export function ProductGrid({
               onPress={() => onSave(product.id)}
               style={sharedStyles.saveButton}
             >
-              <Text style={[sharedStyles.saveIcon, isSaved && sharedStyles.savedIcon]}>
-                {isSaved ? "♥" : "♡"}
-              </Text>
+              <Ionicons
+                name={isSaved ? heartIcons.filled : heartIcons.outline}
+                size={19}
+                color={isSaved ? colors.saved : colors.deep}
+              />
             </Pressable>
           </View>
         );

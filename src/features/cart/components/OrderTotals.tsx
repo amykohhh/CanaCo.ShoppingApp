@@ -1,6 +1,7 @@
 import { Text, View } from "react-native";
 import { sharedStyles } from "../../../shared/styles/components";
 import { formatCurrency } from "../../../shared/utils/formatCurrency";
+import { calculateOrderTotal } from "../constants";
 import type { FulfilmentMethod } from "../types/cart";
 
 export function OrderTotals({
@@ -31,7 +32,7 @@ export function OrderTotals({
       <View style={[sharedStyles.totalRow, sharedStyles.grandTotal]}>
         <Text style={sharedStyles.totalLabel}>{checkout ? "Total" : "Estimated total"}</Text>
         <Text style={sharedStyles.totalLabel}>
-          {formatCurrency(subtotal + (checkout ? delivery : 0))}
+          {formatCurrency(calculateOrderTotal(subtotal, checkout ? delivery : 0))}
         </Text>
       </View>
     </View>

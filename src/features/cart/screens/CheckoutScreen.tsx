@@ -108,12 +108,12 @@ export function CheckoutScreen({
               </View>
             ))}
             <OrderTotals checkout delivery={delivery} method={method} subtotal={subtotal} />
-            <ActionButton onPress={placeOrder} title="Place demo order  →" />
+            <ActionButton icon="arrow-forward" onPress={placeOrder} title="Place demo order" />
           </Panel>
         </>
       ) : (
         <EmptyState
-          icon="▣"
+          icon="cart-outline"
           message="Add a treat to continue to checkout."
           onBrowse={() => shop()}
           title="Your cart is empty"

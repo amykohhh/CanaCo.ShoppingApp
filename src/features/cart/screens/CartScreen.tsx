@@ -59,12 +59,16 @@ export function CartScreen({
           <Panel>
             <Text style={sharedStyles.subheading}>Order summary</Text>
             <OrderTotals delivery={delivery} method={method} subtotal={subtotal} />
-            <ActionButton onPress={() => go("Checkout")} title="Continue to checkout  →" />
+            <ActionButton
+              icon="arrow-forward"
+              onPress={() => go("Checkout")}
+              title="Continue to checkout"
+            />
           </Panel>
         </>
       ) : (
         <EmptyState
-          icon="▣"
+          icon="cart-outline"
           message="Find a treat for yourself or pick something to share."
           onBrowse={() => shop()}
           title="Your cart is empty"
